@@ -15,6 +15,12 @@ return {
       },
     })
 
-    vim.keymap.set("n", "<leader>gf", vim.lsp.buf.format, { desc = "Format" })
+    vim.keymap.set("n", "<leader>gf", function()
+      vim.lsp.buf.format({
+        filter = function(client)
+          return client.name ~= "vue_ls"
+        end,
+      })
+    end, { desc = "Format" })
   end,
 }
