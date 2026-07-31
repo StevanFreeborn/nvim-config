@@ -353,12 +353,12 @@ return {
 
       vim.lsp.enable("gh_actions_ls")
 
-      vim.lsp.config("sqlls", {
+      vim.lsp.config("sqls", {
         capabilities = capabilities,
         filetypes = { "sql" },
       })
 
-      vim.lsp.enable("sqlls")
+      vim.lsp.enable("sqls")
 
       vim.api.nvim_create_autocmd("LspAttach", {
         group = vim.api.nvim_create_augroup("UserLspConfig", {}),
