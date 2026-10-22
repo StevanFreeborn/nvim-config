@@ -371,6 +371,7 @@ return {
 		vim.keymap.set("n", "<Leader>dbc", dap.clear_breakpoints, { desc = "Clear all breakpoints" })
 		vim.keymap.set("n", "<Leader>dbl", dap.list_breakpoints, { desc = "Clear all breakpoints" })
 
+    -- TODO: Explicit handling of launch.json isn't necessary anymore
 		local continue = function()
 			-- support for vscode launch.json is partial.
 			-- not all configuration options and features supported
