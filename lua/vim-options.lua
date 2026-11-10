@@ -1,3 +1,4 @@
+vim.opt.fileformats = { "unix", "dos" }
 vim.opt.expandtab = true
 vim.opt.tabstop = 2
 vim.opt.softtabstop = 2
