@@ -51,14 +51,17 @@ local map = vim.keymap.set
 
 map("n", "<leader>e", diagnostic.open_float, { desc = "Line diagnostics" })
 map("n", "<leader>xl", diagnostic.open_float, { desc = "Line diagnostics" })
+
 map("n", "<leader>xb", function()
   require("telescope.builtin").diagnostics({ bufnr = 0 })
 end, { desc = "Buffer diagnostics" })
+
 map("n", "<leader>xc", copy_buffer_diagnostics, { desc = "Copy buffer diagnostics" })
 
 map("n", "]d", function()
   diagnostic.jump({ count = 1 })
 end, { desc = "Next diagnostic" })
+
 map("n", "[d", function()
   diagnostic.jump({ count = -1 })
 end, { desc = "Previous diagnostic" })
@@ -66,6 +69,7 @@ end, { desc = "Previous diagnostic" })
 map("n", "]e", function()
   diagnostic.jump({ count = 1, severity = severity.ERROR })
 end, { desc = "Next error" })
+
 map("n", "[e", function()
   diagnostic.jump({ count = -1, severity = severity.ERROR })
 end, { desc = "Previous error" })
