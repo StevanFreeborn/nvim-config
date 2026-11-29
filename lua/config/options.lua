@@ -22,8 +22,8 @@ local undodir = vim.fs.joinpath(vim.fn.stdpath("state"), "undo")
 vim.fn.mkdir(undodir, "p")
 opt.undodir = undodir
 
--- `shadafile = "NONE"` used to disable all of this, which also emptied
--- `v:oldfiles` (breaking "recent files") and dropped marks/history.
+-- Marks, registers, command/search history and v:oldfiles (which powers
+-- "recent files" in Telescope and the dashboard).
 opt.shada = "!,'100,<50,s10,h,/100"
 
 -- ============================================================================
@@ -53,7 +53,7 @@ opt.sidescrolloff = 8
 opt.splitright = true
 opt.splitbelow = true
 opt.splitkeep = "screen"
-opt.winborder = "rounded" -- 0.11+: rounded borders for every floating window
+opt.winborder = "rounded"
 opt.pumheight = 12
 opt.laststatus = 3
 opt.showmode = false
@@ -103,26 +103,26 @@ vim.g.loaded_perl_provider = 0
 -- ============================================================================
 -- Shell (Windows / PowerShell)
 --
--- The Microsoft Store build of PowerShell 7 is an MSIX package whose app
--- execution alias lives in %LOCALAPPDATA%\Microsoft\WindowsApps. libuv cannot
--- stat that alias (so vim.fn.executable("pwsh") is 0), and spawning it can
--- fail outright with ERROR_ACCESS_DENIED (0x80070005) -- which also breaks
--- `:!`, `:%!`, `:make` and anything else going through 'shell'.
---
--- Only use pwsh when it resolves as a normal executable (MSI / Scoop /
--- Chocolatey), otherwise fall back to Windows PowerShell, which always exists.
+-- Only use pwsh when it resolves to a normal executable (MSI, portable ZIP,
+-- Scoop, Chocolatey), and fall back to Windows PowerShell otherwise. The
+-- Microsoft Store build is an MSIX package whose app execution alias libuv
+-- cannot stat, so vim.fn.executable("pwsh") returns 0 -- and launching it can
+-- fail with ERROR_ACCESS_DENIED (0x80070005), breaking :!, :%!, :make and
+-- anything else that goes through 'shell'.
 -- ============================================================================
 
 local has_pwsh = vim.fn.executable("pwsh") == 1
 
+-- PowerShell 7 styles errors/warnings with ANSI escapes and formats output as
+-- objects; strip both so :! output stays plain text. $PSStyle does not exist in
+-- Windows PowerShell 5.1, so it is only added when pwsh is in use.
+local pwsh_preamble = "$PSStyle.Formatting.Error = '';$PSStyle.Formatting.ErrorAccent = '';"
+  .. "$PSStyle.Formatting.Warning = '';$PSStyle.OutputRendering = 'PlainText';"
+
 opt.shell = has_pwsh and "pwsh" or "powershell"
 opt.shellcmdflag = "-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command "
   .. "[Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;"
-  .. (
-    has_pwsh
-      and ("$PSStyle.Formatting.Error = '';$PSStyle.Formatting.ErrorAccent = '';" .. "$PSStyle.Formatting.Warning = '';$PSStyle.OutputRendering = 'PlainText';")
-    or ""
-  )
+  .. (has_pwsh and pwsh_preamble or "")
 opt.shellredir = "2>&1 | Out-File -Encoding utf8 %s; exit $LastExitCode"
 opt.shellpipe = "2>&1 | Out-File -Encoding utf8 %s; exit $LastExitCode"
 opt.shellquote = ""
@@ -130,7 +130,7 @@ opt.shellxquote = ""
 
 -- ============================================================================
 -- Filetypes
--- .props / .targets are MSBuild XML (Directory.Build.props, Directory.Packages.props).
+-- .props/.targets are MSBuild XML (Directory.Build.props and friends).
 -- ============================================================================
 
 vim.filetype.add({

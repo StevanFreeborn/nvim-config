@@ -1,5 +1,5 @@
--- Formatting: conform.nvim replaces none-ls for formatting.
--- Linting stays with the language servers (eslint via LSP, pyright, etc.).
+-- Formatting via conform.nvim. Linting stays with the language servers
+-- (eslint, pyright, clangd, ...) so there is no separate linter plugin.
 local format = function()
   require("conform").format({ async = true, lsp_format = "fallback" })
 end

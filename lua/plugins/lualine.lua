@@ -3,7 +3,7 @@ return {
   config = function()
     require("lualine").setup({
       options = {
-        -- Derive colours from the active colorscheme instead of a fixed theme.
+        -- Derive colours from the active colorscheme.
         theme = "auto",
         globalstatus = true,
       },

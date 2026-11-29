@@ -7,8 +7,8 @@
 -- Per-server tweaks live in lua/lsp/servers.lua.
 local M = {}
 
--- nvim-lspconfig provides the runtime defaults for each of these names.
--- mason-lspconfig (automatic_enable = false) installs any that are missing.
+-- nvim-lspconfig supplies the runtime defaults for each name. mason-lspconfig
+-- does not install servers on its own, so anything missing comes from :Mason.
 local servers = {
   "clangd",
   "cssls",
@@ -45,8 +45,7 @@ function M.setup()
   vim.lsp.config("*", {
     capabilities = require("cmp_nvim_lsp").default_capabilities(),
     handlers = {
-      -- Route server messages to vim.notify. `result.type` is a number
-      -- (MessageType 1..4); the previous string-keyed table always missed.
+      -- `result.type` is numeric (MessageType 1..4).
       ["window/showMessage"] = function(_, result, ctx)
         local client = vim.lsp.get_client_by_id(ctx.client_id)
         local level = level_by_message_type[result.type] or vim.log.levels.INFO

@@ -5,16 +5,12 @@
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = vim.api.nvim_create_augroup("UserYankHighlight", { clear = true }),
   callback = function()
-    pcall(vim.hl.on_yank, { higroup = "IncSearch", timeout = 150 })
+    vim.hl.on_yank({ higroup = "IncSearch", timeout = 150 })
   end,
 })
 
 -- ============================================================================
 -- LSP buffer-local keymaps
---
--- Registered once per buffer on attach. Previously the FileType fold autocmd
--- and the BufWritePre go autocmd were created *inside* this callback, which
--- leaked a new autocmd on every attach.
 -- ============================================================================
 
 vim.api.nvim_create_autocmd("LspAttach", {

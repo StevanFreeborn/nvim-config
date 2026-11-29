@@ -38,8 +38,8 @@ return {
     build = ":TSUpdate",
     lazy = false,
     config = function()
-      -- `main` only accepts `install_dir` here; the old keys were silently
-      -- ignored, which is why nothing was ever installed.
+      -- `main` only accepts `install_dir` here; `ensure_installed` and
+      -- `auto_install` would be silently ignored.
       require("nvim-treesitter.config").setup({})
 
       vim.api.nvim_create_autocmd("FileType", {

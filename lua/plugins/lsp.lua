@@ -15,8 +15,9 @@ return {
     dependencies = { "williamboman/mason.nvim" },
     opts = {
       -- We call vim.lsp.enable() ourselves (see lua/lsp/init.lua).
+      -- Note there is no `auto_install` in mason-lspconfig v2; missing servers
+      -- are installed with :Mason (or via `ensure_installed`).
       automatic_enable = false,
-      auto_install = true,
     },
   },
   {

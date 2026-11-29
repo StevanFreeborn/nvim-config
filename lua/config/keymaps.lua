@@ -16,8 +16,8 @@ end, { desc = "Toggle word wrap" })
 
 -- ============================================================================
 -- Insert mode
--- Only `jj` is mapped: every insert-mode mapping adds `timeoutlen` latency to
--- the keys that start it, and `hh`/`kk`/`lll` made h/j/k/l feel sticky.
+-- Only `jj` is mapped: an insert-mode mapping adds `timeoutlen` latency to the
+-- keys that begin it, so `hh`/`kk`/`lll` made h/j/k/l feel sticky.
 -- ============================================================================
 
 map("i", "jj", "<Esc>", { desc = "Escape" })

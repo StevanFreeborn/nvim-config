@@ -113,12 +113,11 @@ function M.setup()
   -- ==========================================================================
   -- TypeScript / JavaScript
   --
-  -- ts_ls  -> Vue projects (with the Vue TS plugin) and TypeScript < 7
-  -- tsc     -> TypeScript >= 7 (native compiler; `--lsp` only exists there)
+  -- ts_ls -> Vue projects (with the Vue TS plugin) and TypeScript < 7
+  -- tsc   -> TypeScript >= 7 (the native compiler; `--lsp` only exists there)
   --
-  -- The decision is made per buffer via root_dir instead of a one-shot
-  -- BufReadPost hook, so a second project opened in the same session is
-  -- configured correctly too.
+  -- Decided per buffer through root_dir, so opening a second project in the
+  -- same session is handled too.
   -- ==========================================================================
 
   vim.lsp.config("ts_ls", {
