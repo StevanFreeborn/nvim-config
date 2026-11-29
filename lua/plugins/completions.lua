@@ -52,6 +52,13 @@ return {
         },
         mapping = cmp.mapping.preset.insert({
           ["<Esc>"] = cmp.mapping.close(),
+          ["<A-y>"] = cmp.mapping.complete({
+            config = {
+              sources = cmp.config.sources({
+                { name = "minuet" },
+              }),
+            },
+          }),
           ["<C-u>"] = cmp.mapping.scroll_docs(-4),
           ["<C-d>"] = cmp.mapping.scroll_docs(4),
           ["<C-e>"] = cmp.mapping(function()
@@ -85,6 +92,10 @@ return {
             end
           end, { "i", "s" }),
         }),
+        performance = {
+          -- Minuet requests can take longer than cmp's 2s default.
+          fetching_timeout = 10000,
+        },
         sources = cmp.config.sources({
           { name = "nvim_lsp" },
           { name = "luasnip" },
