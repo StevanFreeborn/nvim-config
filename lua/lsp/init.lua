@@ -34,6 +34,21 @@ local servers = {
   "vue_ls",
 }
 
+--- Servers to provision through mason-lspconfig's `ensure_installed`.
+---
+--- Two are excluded on purpose:
+---   tsc       mason's `tsc` package is a deprecated TypeScript 2.x release,
+---             while nvim-lspconfig's tsc config needs the TypeScript 7 native
+---             compiler (it only attaches to a binary reporting version 7+).
+---   roslyn_ls mason-lspconfig maps this to the `roslyn-language-server`
+---             package, but the `roslyn` package already installed here ships
+---             that same binary, so the two collide on the mason/bin shim.
+local provision_excluded = { tsc = true, roslyn_ls = true }
+
+M.ensure_installed = vim.tbl_filter(function(name)
+  return not provision_excluded[name]
+end, servers)
+
 local level_by_message_type = {
   [1] = vim.log.levels.ERROR,
   [2] = vim.log.levels.WARN,
