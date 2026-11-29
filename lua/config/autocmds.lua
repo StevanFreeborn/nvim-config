@@ -10,6 +10,23 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 -- ============================================================================
+-- LSP preview floats
+--
+-- open_floating_preview() sets conceallevel=2 with concealcursor='', so the
+-- cursor line reveals the raw markdown of a hover. Keep it concealed while the
+-- cursor is inside the float.
+-- ============================================================================
+
+vim.api.nvim_create_autocmd("WinEnter", {
+  group = vim.api.nvim_create_augroup("UserHoverConceal", { clear = true }),
+  callback = function()
+    if vim.bo.buftype == "nofile" and vim.bo.filetype == "markdown" then
+      vim.wo.concealcursor = "nvic"
+    end
+  end,
+})
+
+-- ============================================================================
 -- LSP buffer-local keymaps
 -- ============================================================================
 
