@@ -10,6 +10,7 @@ return {
       { "<leader>d", group = "debug" },
       { "<leader>x", group = "diagnostics" },
       { "<leader>u", group = "ui" },
+      { "<leader>m", group = "AI" },
     },
   },
 }

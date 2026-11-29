@@ -45,8 +45,9 @@ Leader is `<space>`. Groups are registered with which-key:
 | `<leader>d` | debug (`dt` breakpoint, `db`/`dB` list/clear, `dc` continue, `dr` repl, `dx` terminate)                              |
 | `<leader>x` | diagnostics (`xl` line, `xb` buffer, `xc` copy)                                                                      |
 | `<leader>u` | ui (`uw` wrap, `us` screenkey)                                                                                       |
+| `<leader>m` | AI (`ma` toggle auto-complete)                                                                                       |
 
-Other: `<leader>e` line diagnostic, `<leader>gf` format, `<leader>lg` lazygit, `<leader>v` python venv, `<C-p>` find files, `<C-b>` explorer, `]d`/`[d` next/prev diagnostic, `]e`/`[e` next/prev error, `<A-y>` AI completion in insert mode (manual).
+Other: `<leader>e` line diagnostic, `<leader>gf` format, `<leader>lg` lazygit, `<leader>v` python venv, `<C-p>` find files, `<C-b>` explorer, `]d`/`[d` next/prev diagnostic, `]e`/`[e` next/prev error, `<A-y>` AI completion in insert mode, `<leader>ma` toggle AI auto-complete.
 
 ## Notes
 
@@ -54,5 +55,5 @@ Other: `<leader>e` line diagnostic, `<leader>gf` format, `<leader>lg` lazygit, `
 - **Formatting** is `conform.nvim` (format on save + `<leader>gf`), falling back to LSP for filetypes without a dedicated formatter.
 - **Indentation** is 2 spaces globally; `.editorconfig` overrides per project, and `ftplugin/go.lua` uses tabs because `gofmt` requires them.
 - **Colorscheme** is machine-local: `lua/current-theme.lua` is gitignored and falls back to `lavender-dimmed`.
-- **AI completion** is `minuet-ai.nvim` against `http://zephyrus.freeborn.cloud:11434` using `qwen2.5-coder:7b`. It is manual only: press `<A-y>` in insert mode. The surrounding code is sent to that server when invoked; ordinary `<C-Space>` completion stays local (LSP, snippets, buffer).
+- **AI completion** is `minuet-ai.nvim` against `http://zephyrus.freeborn.cloud:11434` using `qwen2.5-coder:7b`. Press `<A-y>` in insert mode to invoke it manually. Auto is off by default; `<leader>ma` toggles it. When enabled, Minuet is a fallback source, queried only when LSP/snippet completion returns nothing. Surrounding code is sent to that server when invoked.
 - `:checkhealth` and `:Lazy` are the first stops when something is off.

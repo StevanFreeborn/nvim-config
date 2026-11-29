@@ -101,6 +101,7 @@ return {
           { name = "luasnip" },
         }, {
           { name = "buffer" },
+          { name = "minuet" },
         }),
       })
     end,

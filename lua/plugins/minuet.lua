@@ -3,6 +3,17 @@ return {
   dependencies = { "hrsh7th/nvim-cmp" },
   event = "InsertEnter",
   cmd = "Minuet",
+  keys = {
+    {
+      "<leader>ma",
+      function()
+        local config = require("minuet").config
+        config.cmp.enable_auto_complete = not config.cmp.enable_auto_complete
+        vim.notify(("Minuet auto-complete %s"):format(config.cmp.enable_auto_complete and "enabled" or "disabled"))
+      end,
+      desc = "Toggle AI auto-complete",
+    },
+  },
   config = function()
     require("minuet").setup({
       provider = "openai_fim_compatible",
@@ -23,9 +34,17 @@ return {
       notify = "warn",
       add_single_line_entry = true,
 
-      -- Manual only for now: <A-y> in insert mode.
+      -- Manual invocation is always available (<A-y>). Automatic completion is
+      -- off by default and can be toggled with <leader>ma.
       cmp = {
         enable_auto_complete = false,
+      },
+
+      -- Only applies to automatic requests. Manual requests always run.
+      enable_predicates = {
+        function()
+          return vim.bo.buftype == "" and not vim.bo.readonly and vim.bo.filetype ~= ""
+        end,
       },
 
       provider_options = {
