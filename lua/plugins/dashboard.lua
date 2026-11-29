@@ -79,10 +79,5 @@ return {
       button.desc = button.desc .. string.rep(" ", 43 - #button.desc)
       button.key_format = "  %s"
     end
-
-    -- Temporary: lavender-dimmed defines these once the current theme branch is
-    -- merged, at which point this duplication can go.
-    vim.api.nvim_set_hl(0, "DashboardHeader", { fg = "#b39cd0", bold = true })
-    vim.api.nvim_set_hl(0, "DashboardFooter", { fg = "#b39cd0", bold = true })
   end,
 }
