@@ -1,0 +1,4 @@
+# Keep Lua sources LF so stylua (line_endings = "Unix") never creates
+# line-ending-only changes, regardless of the machine's core.autocrlf.
+*.lua text eol=lf
+stylua.toml text eol=lf
