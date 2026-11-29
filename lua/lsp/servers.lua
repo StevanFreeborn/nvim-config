@@ -242,14 +242,16 @@ function M.setup()
   -- ==========================================================================
   -- PowerShell
   --
-  -- `pwsh` is an MSIX app execution alias, so vim.fn.executable("pwsh") is 0
-  -- and nvim-lspconfig's cmd builder treats it as missing. Windows PowerShell
-  -- 5.1 is a normal executable and hosts PowerShellEditorServices fine.
+  -- nvim-lspconfig builds the editor-services command with
+  -- vim.fn.executable(shell). The Store build of PowerShell 7 is an MSIX app
+  -- execution alias, which libuv cannot stat (and which can fail to launch
+  -- with ERROR_ACCESS_DENIED), so prefer pwsh only when it resolves as a
+  -- normal executable. See the shell notes in lua/config/options.lua.
   -- ==========================================================================
 
   vim.lsp.config("powershell_es", {
-    shell = "powershell",
     bundle_path = vim.fs.joinpath(vim.fn.stdpath("data"), "mason", "packages", "powershell-editor-services"),
+    shell = vim.fn.executable("pwsh") == 1 and "pwsh" or "powershell",
   })
 
   -- ==========================================================================

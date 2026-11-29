@@ -101,14 +101,28 @@ vim.g.loaded_ruby_provider = 0
 vim.g.loaded_perl_provider = 0
 
 -- ============================================================================
--- Shell (Windows / PowerShell 7)
--- `-NoProfile` keeps the user's PSReadLine profile warning out of every
--- system() / :! / :%! invocation.
+-- Shell (Windows / PowerShell)
+--
+-- The Microsoft Store build of PowerShell 7 is an MSIX package whose app
+-- execution alias lives in %LOCALAPPDATA%\Microsoft\WindowsApps. libuv cannot
+-- stat that alias (so vim.fn.executable("pwsh") is 0), and spawning it can
+-- fail outright with ERROR_ACCESS_DENIED (0x80070005) -- which also breaks
+-- `:!`, `:%!`, `:make` and anything else going through 'shell'.
+--
+-- Only use pwsh when it resolves as a normal executable (MSI / Scoop /
+-- Chocolatey), otherwise fall back to Windows PowerShell, which always exists.
 -- ============================================================================
 
-opt.shell = "pwsh"
+local has_pwsh = vim.fn.executable("pwsh") == 1
+
+opt.shell = has_pwsh and "pwsh" or "powershell"
 opt.shellcmdflag = "-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command "
   .. "[Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;"
+  .. (
+    has_pwsh
+      and ("$PSStyle.Formatting.Error = '';$PSStyle.Formatting.ErrorAccent = '';" .. "$PSStyle.Formatting.Warning = '';$PSStyle.OutputRendering = 'PlainText';")
+    or ""
+  )
 opt.shellredir = "2>&1 | Out-File -Encoding utf8 %s; exit $LastExitCode"
 opt.shellpipe = "2>&1 | Out-File -Encoding utf8 %s; exit $LastExitCode"
 opt.shellquote = ""

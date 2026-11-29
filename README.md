@@ -27,7 +27,7 @@ ftplugin/                 per-filetype settings (e.g. Go tabs)
 | Neovim 0.12+ | `vim.lsp.config`, `vim.pack`, `vim.treesitter.foldexpr` |
 | `git`, `rg`, `fd` | lazy.nvim, Telescope |
 | `tree-sitter` CLI | `:TSInstall` compiles parsers from source |
-| `pwsh` (PowerShell 7) | configured as `shell` |
+| `pwsh` (PowerShell 7) | configured as `shell` when available; falls back to `powershell` |
 | node, python, go, rust, dotnet | language servers / tooling |
 
 `tree-sitter` and the winget packages are managed by my [chezmoi](https://www.chezmoi.io/) dotfiles.
