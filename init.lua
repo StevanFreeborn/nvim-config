@@ -19,9 +19,3 @@ local default_theme = "lavender-dimmed"
 if not pcall(require, "current-theme") then
   pcall(vim.cmd.colorscheme, default_theme)
 end
-
--- lavender-dimmed does not set g:colors_name itself, but lualine's "auto"
--- theme and several other plugins read it to pick matching colours.
-if vim.g.colors_name == nil then
-  vim.g.colors_name = default_theme
-end
