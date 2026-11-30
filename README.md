@@ -1,6 +1,6 @@
 # Nvim Config
 
-My Neovim configuration. It is — as with all of us — a work in progress.
+My Neovim configuration. It is - as with all of us - a work in progress.
 
 If you are curious about getting started with Neovim, I couldn't recommend this course from Typecraft enough: [Neovim for Newbs](https://typecraft.dev/neovim-for-newbs)
 
