@@ -19,6 +19,29 @@ return {
   },
   opts = {
     display = {
+      chat = {
+        window = {
+          layout = "float",
+          width = 0.8,
+          height = 0.8,
+          border = "rounded",
+          relative = "editor",
+          opts = {
+            breakindent = true,
+            linebreak = true,
+            wrap = true,
+          },
+        },
+        intro_message = "Press ? for options",
+        title = {
+          text = {
+            buffer = function(metadata)
+              local adapter = metadata.adapter and metadata.adapter.formatted_name or "Chat"
+              return metadata.title or adapter
+            end,
+          },
+        },
+      },
       diff = {
         enabled = true,
       },
@@ -95,6 +118,12 @@ return {
     interactions = {
       chat = {
         adapter = "antigravity",
+        roles = {
+          llm = function(adapter)
+            return adapter.formatted_name
+          end,
+          user = "Me",
+        },
       },
       inline = {
         adapter = "ollama",
@@ -139,6 +168,22 @@ return {
     vim.api.nvim_create_autocmd("ColorScheme", {
       group = vim.api.nvim_create_augroup("UserCodeCompanionDiffHighlights", { clear = true }),
       callback = apply_diff_highlights,
+    })
+
+    -- Keep the temporary buffer name in line with the active agent.
+    vim.api.nvim_create_autocmd("User", {
+      group = vim.api.nvim_create_augroup("UserCodeCompanionChatName", { clear = true }),
+      pattern = "CodeCompanionChatCreated",
+      callback = function(ev)
+        local bufnr = ev.data and ev.data.bufnr
+        if not bufnr then
+          return
+        end
+
+        local chat = require("codecompanion").buf_get_chat(bufnr)
+        local adapter = chat and chat.adapter and chat.adapter.formatted_name or "Chat"
+        pcall(vim.api.nvim_buf_set_name, bufnr, ("[%s] %d"):format(adapter, bufnr))
+      end,
     })
   end,
 }
