@@ -1,6 +1,6 @@
--- Prompt-based chat and in-buffer editing against the local Ollama server.
--- Minuet remains responsible for FIM autocomplete; CodeCompanion handles
--- visual-selection prompts, chat, and reviewed edits.
+-- Chat defaults to Antigravity over ACP. Inline editing stays on the local
+-- Ollama server, and OpenCode is available through its built-in ACP adapter.
+-- Minuet remains responsible for FIM autocomplete.
 return {
   "olimorris/codecompanion.nvim",
   version = "^20.0.0",
@@ -24,6 +24,57 @@ return {
       },
     },
     adapters = {
+      acp = {
+        antigravity = function()
+          local helpers = require("codecompanion.adapters.acp.helpers")
+
+          return {
+            name = "antigravity",
+            formatted_name = "Antigravity",
+            type = "acp",
+            roles = {
+              llm = "assistant",
+              user = "user",
+            },
+            opts = {
+              vision = true,
+            },
+            commands = {
+              default = { "agy", "acp" },
+            },
+            defaults = {
+              mcpServers = {},
+              timeout = 20000,
+            },
+            parameters = {
+              protocolVersion = 1,
+              clientCapabilities = {
+                fs = {
+                  readTextFile = true,
+                  writeTextFile = true,
+                },
+              },
+              clientInfo = {
+                name = "CodeCompanion.nvim",
+                version = "1.0.0",
+              },
+            },
+            handlers = {
+              lifecycle = {
+                setup = function()
+                  return true
+                end,
+                auth = function()
+                  return true
+                end,
+              },
+              request = {
+                build_messages = helpers.build_messages,
+              },
+            },
+          }
+        end,
+      },
       http = {
         ollama = function()
           return require("codecompanion.adapters").extend("ollama", {
@@ -43,7 +94,7 @@ return {
     },
     interactions = {
       chat = {
-        adapter = "ollama",
+        adapter = "antigravity",
       },
       inline = {
         adapter = "ollama",
