@@ -54,4 +54,40 @@ return {
       },
     },
   },
+  config = function(_, opts)
+    require("codecompanion").setup(opts)
+
+    -- The active theme's muted DiffAdd/DiffDelete colors make inline review
+    -- hard to read. Use darker line backgrounds and bright word-level marks.
+    local function apply_diff_highlights()
+      vim.api.nvim_set_hl(0, "CodeCompanionDiffAdd", { bg = "#10261A" })
+      vim.api.nvim_set_hl(0, "CodeCompanionDiffDelete", { bg = "#2A1419" })
+      vim.api.nvim_set_hl(0, "CodeCompanionDiffText", {
+        bg = "#245C3C",
+        fg = "#F2FFF5",
+        bold = true,
+      })
+      vim.api.nvim_set_hl(0, "CodeCompanionDiffTextDelete", {
+        bg = "#7E3039",
+        fg = "#FFF1F2",
+        bold = true,
+      })
+      vim.api.nvim_set_hl(0, "CodeCompanionDiffBanner", {
+        bg = "#2E2A1E",
+        fg = "#F5D38A",
+        bold = true,
+      })
+      vim.api.nvim_set_hl(0, "CodeCompanionDiffBannerInline", {
+        bg = "#2E2A1E",
+        fg = "#F5D38A",
+        bold = true,
+      })
+    end
+
+    apply_diff_highlights()
+    vim.api.nvim_create_autocmd("ColorScheme", {
+      group = vim.api.nvim_create_augroup("UserCodeCompanionDiffHighlights", { clear = true }),
+      callback = apply_diff_highlights,
+    })
+  end,
 }
