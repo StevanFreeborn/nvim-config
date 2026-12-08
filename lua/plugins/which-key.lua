@@ -11,6 +11,8 @@ return {
       { "<leader>x", group = "diagnostics" },
       { "<leader>u", group = "ui" },
       { "<leader>m", group = "AI" },
+      { "<leader>g", group = "git" },
+      { "<leader>r", group = "review" },
     },
   },
 }
