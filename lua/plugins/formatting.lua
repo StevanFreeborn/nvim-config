@@ -10,7 +10,6 @@ return {
     event = { "BufWritePre" },
     cmd = { "ConformInfo" },
     keys = {
-      { "<leader>gf", format, desc = "Format buffer" },
       { "<leader>cf", format, desc = "Format buffer" },
     },
     opts = {

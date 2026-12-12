@@ -43,10 +43,17 @@ vim.api.nvim_create_autocmd("LspAttach", {
       return { buffer = ev.buf, desc = desc }
     end
 
-    vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts("Go to definition"))
+    local function telescope_lsp(picker)
+      return function()
+        require("telescope.builtin")[picker]()
+      end
+    end
+
+    vim.keymap.set("n", "gd", telescope_lsp("lsp_definitions"), opts("Go to definition"))
     vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts("Go to declaration"))
-    vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts("Go to implementation"))
-    vim.keymap.set("n", "gr", vim.lsp.buf.references, opts("Go to references"))
+    vim.keymap.set("n", "gi", telescope_lsp("lsp_implementations"), opts("Go to implementation"))
+    vim.keymap.set("n", "gy", telescope_lsp("lsp_type_definitions"), opts("Go to type definition"))
+    vim.keymap.set("n", "gr", telescope_lsp("lsp_references"), opts("Go to references"))
     vim.keymap.set("n", "K", vim.lsp.buf.hover, opts("Hover documentation"))
 
     vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts("Code action"))

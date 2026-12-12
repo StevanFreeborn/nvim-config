@@ -27,3 +27,14 @@ map("i", "jj", "<Esc>", { desc = "Escape" })
 -- ============================================================================
 
 map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" })
+
+-- ============================================================================
+-- LSP defaults cleanup
+-- Clear Neovim 0.11+ default `gr*` LSP mappings so buffer-local `gr`
+-- (references) fires immediately without waiting for `timeoutlen`.
+-- ============================================================================
+
+for _, lhs in ipairs({ "grn", "gra", "grr", "gri", "grt" }) do
+  pcall(vim.keymap.del, "n", lhs)
+end
+pcall(vim.keymap.del, "x", "gra")
