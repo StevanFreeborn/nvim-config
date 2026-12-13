@@ -71,27 +71,34 @@ opt.foldlevel = 99
 
 -- ============================================================================
 -- Messages
--- Without `hit-enter`, a message needs an explicit dismissal policy. 0.13's
--- ui2 replaces `wait` with `timeout`, but some 0.13 builds only accept
--- `timeout` once the UI is attached. Try it, then fall back to `wait`.
+-- Keep `hit-enter` so non-ui2 sessions (headless, 0.12) never auto-dismiss
+-- `:messages` after a short timer. On 0.13+, enable built-in `ui2`, which
+-- eliminates "Press ENTER" prompts and opens `:messages` in a scrollable
+-- pager buffer (`q` to close; `<CR>` or `g<` expands collapsed output).
 -- ============================================================================
 
-local base_messagesopt = "history:1000,progress:c"
-vim.o.messagesopt = base_messagesopt .. ",wait:200"
+opt.messagesopt = "hit-enter,history:1000,progress:c"
 
-local function use_message_timeout()
-  if vim.fn.has("nvim-0.13") == 1 then
-    pcall(function()
-      vim.o.messagesopt = base_messagesopt .. ",timeout:200"
-    end)
+if vim.fn.has("nvim-0.13") == 1 then
+  opt.messagesopt:append({ "maxheight:50", "pager:<CR>", "timeout:4000" })
+
+  local ok, ui2 = pcall(require, "vim._core.ui2")
+  if ok then
+    local function enable_ui2()
+      ui2.enable()
+    end
+
+    if #vim.api.nvim_list_uis() > 0 then
+      enable_ui2()
+    else
+      vim.api.nvim_create_autocmd("UIEnter", {
+        group = vim.api.nvim_create_augroup("UserUi2Enable", { clear = true }),
+        once = true,
+        callback = enable_ui2,
+      })
+    end
   end
 end
-
-use_message_timeout()
-vim.api.nvim_create_autocmd("UIEnter", {
-  group = vim.api.nvim_create_augroup("UserMessageTimeout", { clear = true }),
-  callback = use_message_timeout,
-})
 
 opt.shortmess:append("cC")
 
