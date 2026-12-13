@@ -79,11 +79,19 @@ opt.foldlevel = 99
 local base_messagesopt = "history:1000,progress:c"
 vim.o.messagesopt = base_messagesopt .. ",wait:200"
 
-if vim.fn.has("nvim-0.13") == 1 then
-  pcall(function()
-    vim.o.messagesopt = base_messagesopt .. ",timeout:200"
-  end)
+local function use_message_timeout()
+  if vim.fn.has("nvim-0.13") == 1 then
+    pcall(function()
+      vim.o.messagesopt = base_messagesopt .. ",timeout:200"
+    end)
+  end
 end
+
+use_message_timeout()
+vim.api.nvim_create_autocmd("UIEnter", {
+  group = vim.api.nvim_create_augroup("UserMessageTimeout", { clear = true }),
+  callback = use_message_timeout,
+})
 
 opt.shortmess:append("cC")
 
