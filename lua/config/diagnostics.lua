@@ -5,11 +5,18 @@ local severity = diagnostic.severity
 --
 -- 0.12 changed the default of `virtual_text` to false, so without this block
 -- diagnostics were sign-only. `virtual_lines.current_line` shows the message
--- on its own line for the cursor line only: no clutter, nothing truncated by
--- `nowrap`.
+-- on its own line for the cursor line only: no clutter.
+local virtual_lines = { current_line = true }
+
+-- 0.13 defaults overflow to "auto", which scrolls horizontally instead of
+-- wrapping while 'wrap' is off. Force long diagnostic lines to wrap.
+if vim.fn.has("nvim-0.13") == 1 then
+  virtual_lines.overflow = "wrap"
+end
+
 diagnostic.config({
   virtual_text = false,
-  virtual_lines = { current_line = true },
+  virtual_lines = virtual_lines,
   severity_sort = true,
   update_in_insert = false,
   underline = true,

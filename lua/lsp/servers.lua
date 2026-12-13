@@ -254,6 +254,17 @@ function M.setup()
   })
 
   -- ==========================================================================
+  -- C / C++
+  --
+  -- nvim-lspconfig's clangd defaults include `c.doxygen` and `cpp.doxygen`,
+  -- which Neovim does not define. Keep only filetypes this config uses.
+  -- ==========================================================================
+
+  vim.lsp.config("clangd", {
+    filetypes = { "c", "cpp", "objc", "objcpp", "cuda" },
+  })
+
+  -- ==========================================================================
   -- Go
   -- ==========================================================================
 
@@ -309,8 +320,8 @@ function M.setup()
     filetypes = { "xml", "xsd", "xslt", "svg" },
   })
 
-  -- clangd, lua_ls, pyright, tailwindcss, lemminx and fsautocomplete need no
-  -- overrides; nvim-lspconfig's defaults are used as-is.
+  -- lua_ls, pyright and fsautocomplete need no overrides; nvim-lspconfig's
+  -- defaults are used as-is.
 end
 
 return M

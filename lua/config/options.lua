@@ -50,6 +50,11 @@ opt.signcolumn = "yes:2"
 opt.wrap = false
 opt.scrolloff = 8
 opt.sidescrolloff = 8
+
+-- 0.13: allow scrolloff to keep the cursor centered at the end of the file.
+if vim.fn.exists("+scrolloffpad") == 1 then
+  opt.scrolloffpad = 1
+end
 opt.splitright = true
 opt.splitbelow = true
 opt.splitkeep = "screen"
@@ -66,11 +71,28 @@ opt.foldlevel = 99
 
 -- ============================================================================
 -- Messages
--- Dropping `hit-enter` removes "Press ENTER" prompts, but Neovim then requires
--- an explicit `wait:{ms}` to auto-dismiss long messages instead.
+-- Without `hit-enter`, a message needs an explicit dismissal policy. 0.13's
+-- ui2 replaces `wait` with `timeout`, but some 0.13 builds only accept
+-- `timeout` once the UI is attached. Try it, then fall back to `wait`.
 -- ============================================================================
 
-opt.messagesopt = "history:1000,progress:c,wait:200"
+local base_messagesopt = "history:1000,progress:c"
+vim.o.messagesopt = base_messagesopt .. ",wait:200"
+
+local function use_message_timeout()
+  if vim.fn.has("nvim-0.13") == 1 then
+    pcall(function()
+      vim.o.messagesopt = base_messagesopt .. ",timeout:200"
+    end)
+  end
+end
+
+use_message_timeout()
+vim.api.nvim_create_autocmd("UIEnter", {
+  group = vim.api.nvim_create_augroup("UserMessageTimeout", { clear = true }),
+  callback = use_message_timeout,
+})
+
 opt.shortmess:append("cC")
 
 -- ============================================================================
@@ -93,12 +115,18 @@ opt.mouse = "a"
 opt.jumpoptions = "stack"
 opt.virtualedit = "block"
 
+-- 0.13 applies virtual_lines.current_line on CursorHold. Keep diagnostics
+-- responsive without making idle work too aggressive.
+opt.updatetime = 1000
+
 -- ============================================================================
 -- Unused remote providers (silences :checkhealth noise)
 -- ============================================================================
 
 vim.g.loaded_ruby_provider = 0
 vim.g.loaded_perl_provider = 0
+vim.g.loaded_node_provider = 0
+vim.g.loaded_python3_provider = 0
 
 -- ============================================================================
 -- Shell (Windows / PowerShell)
