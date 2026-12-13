@@ -71,11 +71,20 @@ opt.foldlevel = 99
 
 -- ============================================================================
 -- Messages
--- Dropping `hit-enter` removes "Press ENTER" prompts, but Neovim then requires
--- an explicit `wait:{ms}` to auto-dismiss long messages instead.
+-- Without `hit-enter`, a message needs an explicit dismissal policy. 0.13's
+-- ui2 replaces `wait` with `timeout`, but some 0.13 builds only accept
+-- `timeout` once the UI is attached. Try it, then fall back to `wait`.
 -- ============================================================================
 
-opt.messagesopt = "history:1000,progress:c,wait:200"
+local base_messagesopt = "history:1000,progress:c"
+vim.o.messagesopt = base_messagesopt .. ",wait:200"
+
+if vim.fn.has("nvim-0.13") == 1 then
+  pcall(function()
+    vim.o.messagesopt = base_messagesopt .. ",timeout:200"
+  end)
+end
+
 opt.shortmess:append("cC")
 
 -- ============================================================================
