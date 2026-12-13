@@ -13,6 +13,7 @@ lua/config/lazy.lua         lazy.nvim bootstrap + setup
 lua/config/diagnostics.lua  vim.diagnostic config + diagnostic keymaps
 lua/config/autocmds.lua     LspAttach keymaps, misc autocmds
 lua/config/keymaps.lua      global keymaps
+lua/config/dap/*.lua        debugger UI, adapters, and launch configurations
 lua/lsp/init.lua            vim.lsp.config("*") + the enabled server list
 lua/lsp/servers.lua         per-server overrides
 lua/lsp/util.lua            project detection helpers
@@ -27,6 +28,7 @@ after/ftplugin/             per-filetype settings (e.g. Go tabs)
 | Neovim 0.13+                   | `vim.lsp.config`, multicursor, `vim.hl.hl_op`, conceal-aware `wrap` |
 | `git`, `rg`, `fd`              | lazy.nvim, Telescope                                                |
 | `tree-sitter` CLI              | `:TSInstall` compiles parsers from source                           |
+| 7-Zip, unzip, gzip, wget       | Mason package extraction and downloads                              |
 | `pwsh` (PowerShell 7)          | configured as `shell` when available; falls back to `powershell`    |
 | node, python, go, rust, dotnet | language servers / tooling                                          |
 | Ollama + `qwen2.5-coder:7b`    | manual AI completion via Minuet (`<A-y>`)                           |
@@ -48,7 +50,7 @@ Leader is `<space>`. Groups are registered with which-key:
 | `<leader>t` | test (`tr` run, `tf` file, `td` debug, `tS` stop, `to`/`tO` output, `tC` clear, `tt` summary, `tm`/`tM` marked, `tw`/`tW` watch) |
 | `<leader>d` | debug (`dt` breakpoint, `db`/`dB` list/clear, `dc` continue, `dr` repl, `dx` terminate)                              |
 | `<leader>x` | diagnostics (`xl` line, `xb` buffer, `xc` copy)                                                                      |
-| `<leader>u` | ui (`uw` wrap, `us` screenkey)                                                                                       |
+| `<leader>u` | ui (`uw` wrap, `us` screenkey, `ur` restart Neovim)                                                                  |
 | `<leader>m` | AI completion (`ma` toggle auto-complete)                                                                            |
 | `<leader>g` | git (`gd` diff view, `gD` close, `gh` history, `gf` current file history)                                            |
 | `<leader>r` | review (`rc` comment, `rf` file comment, `rd` copy review, `rv` view, `rl` list, `rx` delete, `rX` clear, `rw` export) |

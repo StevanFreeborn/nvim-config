@@ -14,6 +14,8 @@ map("n", "<leader>uw", function()
   vim.wo.wrap = not vim.wo.wrap
 end, { desc = "Toggle word wrap" })
 
+map("n", "<leader>ur", "<cmd>restart<cr>", { desc = "Restart Neovim" })
+
 -- ============================================================================
 -- Insert mode
 -- Only `jj` is mapped: an insert-mode mapping adds `timeoutlen` latency to the
