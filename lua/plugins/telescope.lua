@@ -1,3 +1,53 @@
+---Open the buffer picker; `dd` deletes unmodified buffers and reopens.
+local function buffer_searcher()
+  local actions = require("telescope.actions")
+  local action_state = require("telescope.actions.state")
+
+  require("telescope.builtin").buffers({
+    initial_mode = "normal",
+    sort_mru = true,
+    attach_mappings = function(prompt_buffer, map)
+      local refresh = function()
+        actions.close(prompt_buffer)
+        vim.schedule(buffer_searcher)
+      end
+
+      map("n", "dd", function()
+        local picker = action_state.get_current_picker(prompt_buffer)
+        local selection = picker:get_multi_selection()
+
+        if #selection == 0 then
+          local current = picker:get_selection()
+          selection = current and { current } or {}
+        end
+
+        local skipped = {}
+
+        for _, entry in ipairs(selection) do
+          local bufnr = entry.bufnr
+
+          if bufnr and vim.api.nvim_buf_is_valid(bufnr) then
+            if vim.bo[bufnr].modified then
+              local name = entry.value and vim.fn.fnamemodify(entry.value, ":t") or ("buffer " .. bufnr)
+              skipped[#skipped + 1] = name
+            else
+              pcall(vim.api.nvim_buf_delete, bufnr, { force = false })
+            end
+          end
+        end
+
+        if #skipped > 0 then
+          vim.notify(("Kept modified buffer(s): %s"):format(table.concat(skipped, ", ")), vim.log.levels.WARN)
+        end
+
+        refresh()
+      end)
+
+      return true
+    end,
+  })
+end
+
 return {
   {
     "nvim-telescope/telescope.nvim",
@@ -8,47 +58,10 @@ return {
       { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find files" },
       { "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Find text" },
       { "<leader>fr", "<cmd>Telescope oldfiles<cr>", desc = "Recent files" },
-      { "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Buffers" },
+      { "<leader>fb", buffer_searcher, desc = "Buffers" },
       { "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "Help tags" },
       { "<leader>fs", "<cmd>Telescope lsp_document_symbols<cr>", desc = "Document symbols" },
     },
-    config = function()
-      local actions = require("telescope.actions")
-      local action_state = require("telescope.actions.state")
-
-      -- Open the buffer picker; `dd` deletes the selected buffers and reopens.
-      local buffer_searcher
-      buffer_searcher = function()
-        require("telescope.builtin").buffers({
-          initial_mode = "normal",
-          sort_mru = true,
-          attach_mappings = function(prompt_buffer, map)
-            local refresh = function()
-              actions.close(prompt_buffer)
-              vim.schedule(buffer_searcher)
-            end
-
-            map("n", "dd", function()
-              local picker = action_state.get_current_picker(prompt_buffer)
-
-              for _, entry in ipairs(picker:get_multi_selection()) do
-                vim.api.nvim_buf_delete(entry.bufnr, { force = true })
-              end
-
-              refresh()
-            end)
-
-            return true
-          end,
-        })
-      end
-
-      vim.keymap.set("n", "<leader>fb", buffer_searcher, { desc = "Buffers" })
-    end,
-  },
-  {
-    "nvim-telescope/telescope-ui-select.nvim",
-    dependencies = { "nvim-telescope/telescope.nvim" },
     config = function()
       require("telescope").setup({
         defaults = {
@@ -64,6 +77,13 @@ return {
         },
       })
 
+      require("telescope").load_extension("ui-select")
+    end,
+  },
+  {
+    "nvim-telescope/telescope-ui-select.nvim",
+    dependencies = { "nvim-telescope/telescope.nvim" },
+    config = function()
       require("telescope").load_extension("ui-select")
     end,
   },

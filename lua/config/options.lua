@@ -50,6 +50,11 @@ opt.signcolumn = "yes:2"
 opt.wrap = false
 opt.scrolloff = 8
 opt.sidescrolloff = 8
+
+-- 0.13: allow scrolloff to keep the cursor centered at the end of the file.
+if vim.fn.exists("+scrolloffpad") == 1 then
+  opt.scrolloffpad = 1
+end
 opt.splitright = true
 opt.splitbelow = true
 opt.splitkeep = "screen"
@@ -93,12 +98,18 @@ opt.mouse = "a"
 opt.jumpoptions = "stack"
 opt.virtualedit = "block"
 
+-- 0.13 applies virtual_lines.current_line on CursorHold. Keep diagnostics
+-- responsive without making idle work too aggressive.
+opt.updatetime = 1000
+
 -- ============================================================================
 -- Unused remote providers (silences :checkhealth noise)
 -- ============================================================================
 
 vim.g.loaded_ruby_provider = 0
 vim.g.loaded_perl_provider = 0
+vim.g.loaded_node_provider = 0
+vim.g.loaded_python3_provider = 0
 
 -- ============================================================================
 -- Shell (Windows / PowerShell)

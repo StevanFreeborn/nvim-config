@@ -1,11 +1,17 @@
 -- ============================================================================
--- Yank highlight
+-- Yank / paste highlight
+--
+-- 0.13 replaces vim.hl.on_yank() with vim.hl.hl_op() and adds TextPutPost.
+-- Keep the old yank-only behavior on 0.12.
 -- ============================================================================
 
-vim.api.nvim_create_autocmd("TextYankPost", {
-  group = vim.api.nvim_create_augroup("UserYankHighlight", { clear = true }),
+local highlight_text = vim.hl.hl_op or vim.hl.on_yank
+local highlight_events = vim.hl.hl_op and { "TextYankPost", "TextPutPost" } or { "TextYankPost" }
+
+vim.api.nvim_create_autocmd(highlight_events, {
+  group = vim.api.nvim_create_augroup("UserTextHighlight", { clear = true }),
   callback = function()
-    vim.hl.on_yank({ higroup = "IncSearch", timeout = 150 })
+    highlight_text({ higroup = "IncSearch", timeout = 150 })
   end,
 })
 
