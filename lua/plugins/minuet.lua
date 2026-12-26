@@ -51,7 +51,7 @@ return {
         openai_fim_compatible = {
           name = "Ollama",
           end_point = "http://zephyrus.freeborn.cloud:11434/v1/completions",
-          model = "qwen2.5-coder:7b",
+          model = "qwen2.5-coder-16k",
 
           -- Ollama ignores this value but Minuet requires a non-null key.
           api_key = function()

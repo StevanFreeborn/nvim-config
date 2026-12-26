@@ -105,8 +105,8 @@ return {
               url = "http://zephyrus.freeborn.cloud:11434",
             },
             schema = {
-              model = { default = "qwen3.5:4b" },
-              num_ctx = { default = 8192 },
+              model = { default = "qwen3.5-32k" },
+              num_ctx = { default = 16384 },
               think = { default = false },
               keep_alive = { default = "15m" },
               temperature = { default = 0.2 },
