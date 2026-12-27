@@ -232,11 +232,9 @@ function M.setup()
 
   -- ==========================================================================
   -- Docker
+  --
+  -- dockerls and docker_compose_language_service use nvim-lspconfig defaults.
   -- ==========================================================================
-
-  vim.lsp.config("dockerls", {})
-
-  vim.lsp.config("docker_compose_language_service", {})
 
   -- ==========================================================================
   -- PowerShell

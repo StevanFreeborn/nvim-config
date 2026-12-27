@@ -9,7 +9,10 @@ vim.opt_local.shiftwidth = 4
 vim.opt_local.softtabstop = 0
 
 -- gopls organizes imports; conform runs gofmt afterwards.
+local group = vim.api.nvim_create_augroup("UserGoOrganizeImports_" .. vim.api.nvim_get_current_buf(), { clear = true })
+
 vim.api.nvim_create_autocmd("BufWritePre", {
+  group = group,
   buffer = 0,
   callback = function()
     if #vim.lsp.get_clients({ bufnr = 0 }) == 0 then

@@ -73,11 +73,11 @@ return {
       },
     }
 
-    require("dashboard").setup(opts)
-
     for _, button in ipairs(opts.config.center) do
       button.desc = button.desc .. string.rep(" ", 43 - #button.desc)
       button.key_format = "  %s"
     end
+
+    require("dashboard").setup(opts)
   end,
 }

@@ -123,8 +123,8 @@ opt.jumpoptions = "stack"
 opt.virtualedit = "block"
 
 -- 0.13 applies virtual_lines.current_line on CursorHold. Keep diagnostics
--- responsive without making idle work too aggressive.
-opt.updatetime = 1000
+-- responsive while keeping idle work modest.
+opt.updatetime = 500
 
 -- ============================================================================
 -- Unused remote providers (silences :checkhealth noise)

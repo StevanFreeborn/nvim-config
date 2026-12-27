@@ -4,7 +4,7 @@
   "runtime.path": ["lua/?.lua", "lua/?/init.lua"],
   "workspace.library": ["$VIMRUNTIME/lua", "${3rd}/luv/library"],
   "workspace.checkThirdParty": false,
-  "diagnostics.globals": ["vim", "Snacks"],
+  "diagnostics.globals": ["vim"],
   "diagnostics.disable": ["missing-fields", "undefined-field"],
   "telemetry.enable": false
 }
