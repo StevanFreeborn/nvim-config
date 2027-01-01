@@ -172,6 +172,10 @@ vim.filetype.add({
   extension = {
     props = "xml",
     targets = "xml",
+    axaml = "xml",
+    xaml = "xml",
+    csproj = "xml",
+    slnx = "xml",
     gohtml = "gotmpl",
     gotmpl = "gotmpl",
     ejs = "ejs",
